@@ -1,6 +1,29 @@
 {
-  "updated": "2026-11-27T01:58:43.624Z",
+  "updated": "2026-11-28T18:40:14.498Z",
   "items": [
+    {
+      "source": "youtube",
+      "title": "Solopreneur Membership: Why Mine Failed for 7 Years (and What's Different Now)",
+      "url": "https://www.youtube.com/watch?v=WmEV1nGg46Q",
+      "date": "2026-11-28T15:50:06.000Z",
+      "excerpt": "",
+      "media": {
+        "type": "youtube",
+        "videoId": "WmEV1nGg46Q"
+      }
+    },
+    {
+      "source": "podcast",
+      "title": "Solopreneur Membership: Why Mine Failed for 7 Years (and What's Different Now)",
+      "url": "https://share.transistor.fm/s/a8e28b10",
+      "date": "2026-11-28T15:50:06.000Z",
+      "excerpt": "Why do so many memberships fail, and what makes one actually worth joining? I spent seven years launching memberships that flopped because they weren't solving a real problem. Here's the feedback that finally pointed me to the right one, why…",
+      "media": {
+        "type": "audio",
+        "url": "https://op3.dev/e/dts.podtrac.com/redirect.mp3/media.transistor.fm/a8e28b10/69b97d51.mp3",
+        "mime": "audio/mpeg"
+      }
+    },
     {
       "source": "youtube",
       "title": "Unboxing the NuPHy Air75 V3 keyboard.",
@@ -963,6 +986,18 @@
     },
     {
       "source": "podcast",
+      "title": "Pick Two: Voice Memo Apps",
+      "url": "https://streamlined.fm/544",
+      "date": "2026-09-15T06:00:00.000Z",
+      "excerpt": "Solo Ops Toolkit Pro is open! Get everything you need to stop working 60 hour weeks. Join today and 50% off for life: https://go.streamlined.fm/pro-sn This week I'm doing a Pick Two for Voice Note apps (plus the one I’m not…",
+      "media": {
+        "type": "audio",
+        "url": "https://op3.dev/e/dts.podtrac.com/redirect.mp3/media.transistor.fm/20bf2b97/e85b6685.mp3",
+        "mime": "audio/mpeg"
+      }
+    },
+    {
+      "source": "podcast",
       "title": "I'm Getting iPhone Duo [Friday Wrap-Up]",
       "url": "https://share.transistor.fm/s/2b3bb0fd",
       "date": "2026-09-11T15:16:00.000Z",
@@ -1198,18 +1233,6 @@
       "date": "2026-08-12T00:00:00.000Z",
       "excerpt": "I remember the first time I went to see my accountant. I was around 19 or 20, and figured it was time for me to treat my side hustle of building websites as an actual business. I had been reading…",
       "media": null
-    },
-    {
-      "source": "podcast",
-      "title": "The Lie That AI Is a Magic Shortcut",
-      "url": "https://streamlined.fm/544",
-      "date": "2026-08-11T06:00:00.000Z",
-      "excerpt": "Solo Ops Toolkit Pro is open! Get everything you need to stop working 60 hour weeks. Join today and 50% off for life: https://go.streamlined.fm/pro-sn I was talking to an acquaintance recently who told me how he has AI agents write…",
-      "media": {
-        "type": "audio",
-        "url": "https://op3.dev/e/dts.podtrac.com/redirect.mp3/media.transistor.fm/b17d41da/d524dde7.mp3",
-        "mime": "audio/mpeg"
-      }
     },
     {
       "source": "podcast",
