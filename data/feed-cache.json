@@ -1,6 +1,40 @@
 {
-  "updated": "2026-11-28T18:40:14.498Z",
+  "updated": "2026-12-01T07:22:42.946Z",
   "items": [
+    {
+      "source": "youtube",
+      "title": "What Solopreneurs Should (and Shouldn’t) Give AI",
+      "url": "https://www.youtube.com/watch?v=W7exps6G2RU",
+      "date": "2026-12-01T07:00:21.000Z",
+      "excerpt": "",
+      "media": {
+        "type": "youtube",
+        "videoId": "W7exps6G2RU"
+      }
+    },
+    {
+      "source": "podcast",
+      "title": "What Solopreneurs Should (and Shouldn’t) Give AI",
+      "url": "https://streamlined.fm/574",
+      "date": "2026-12-01T07:00:00.000Z",
+      "excerpt": "Solo Ops Toolkit Pro is open! Get everything you need to stop working 60 hour weeks. Join today and 50% off for life: https://go.streamlined.fm/pro-sn What should you give AI, and what should you keep for yourself? If a task needs…",
+      "media": {
+        "type": "audio",
+        "url": "https://op3.dev/e/dts.podtrac.com/redirect.mp3/media.transistor.fm/c4cca3c1/fd817a62.mp3",
+        "mime": "audio/mpeg"
+      }
+    },
+    {
+      "source": "youtube",
+      "title": "How to make the most of your Stream Deck",
+      "url": "https://www.youtube.com/shorts/nEz7PDUzRq4",
+      "date": "2026-11-30T17:29:32.000Z",
+      "excerpt": "",
+      "media": {
+        "type": "youtube",
+        "videoId": "nEz7PDUzRq4"
+      }
+    },
     {
       "source": "youtube",
       "title": "Solopreneur Membership: Why Mine Failed for 7 Years (and What's Different Now)",
