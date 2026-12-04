@@ -1,6 +1,40 @@
 {
-  "updated": "2026-12-03T05:44:37.819Z",
+  "updated": "2026-12-04T22:49:12.229Z",
   "items": [
+    {
+      "source": "youtube",
+      "title": "I Vibe Coded a Cocktail App. Was It Worth It? [Friday Wrap-Up]",
+      "url": "https://www.youtube.com/watch?v=-knm3InQtVU",
+      "date": "2026-12-04T19:17:36.000Z",
+      "excerpt": "",
+      "media": {
+        "type": "youtube",
+        "videoId": "-knm3InQtVU"
+      }
+    },
+    {
+      "source": "podcast",
+      "title": "I Vibe Coded a Cocktail App. Was It Worth It? [Friday Wrap-Up]",
+      "url": "https://share.transistor.fm/s/e7c4989c",
+      "date": "2026-12-04T19:12:36.000Z",
+      "excerpt": "This week I talk about vibe coding On The House , a replacement for the cocktail app Highball, over Thanksgiving weekend, and whether a hobby app counts as an incredible distraction or is worth doing. Then Jensen Huang's ZIP code…",
+      "media": {
+        "type": "audio",
+        "url": "https://op3.dev/e/dts.podtrac.com/redirect.mp3/media.transistor.fm/e7c4989c/79879819.mp3",
+        "mime": "audio/mpeg"
+      }
+    },
+    {
+      "source": "youtube",
+      "title": "I Vibe Coded a Cocktail App. Was It Worth It? [Friday Wrap-Up]",
+      "url": "https://www.youtube.com/watch?v=41SugBj3a4U",
+      "date": "2026-12-04T15:37:27.000Z",
+      "excerpt": "",
+      "media": {
+        "type": "youtube",
+        "videoId": "41SugBj3a4U"
+      }
+    },
     {
       "source": "streamlined",
       "title": "I Tried Claude Duet on a Long Drive",
