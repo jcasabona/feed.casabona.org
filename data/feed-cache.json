@@ -1,6 +1,17 @@
 {
-  "updated": "2026-12-04T22:49:12.229Z",
+  "updated": "2026-12-05T12:44:38.485Z",
   "items": [
+    {
+      "source": "youtube",
+      "title": "I Vibe Coded a Cocktail App. Was It Worth It? [Friday Wrap-Up]",
+      "url": "https://www.youtube.com/watch?v=41SugBj3a4U",
+      "date": "2026-12-05T07:02:22.000Z",
+      "excerpt": "",
+      "media": {
+        "type": "youtube",
+        "videoId": "41SugBj3a4U"
+      }
+    },
     {
       "source": "youtube",
       "title": "I Vibe Coded a Cocktail App. Was It Worth It? [Friday Wrap-Up]",
@@ -22,17 +33,6 @@
         "type": "audio",
         "url": "https://op3.dev/e/dts.podtrac.com/redirect.mp3/media.transistor.fm/e7c4989c/79879819.mp3",
         "mime": "audio/mpeg"
-      }
-    },
-    {
-      "source": "youtube",
-      "title": "I Vibe Coded a Cocktail App. Was It Worth It? [Friday Wrap-Up]",
-      "url": "https://www.youtube.com/watch?v=41SugBj3a4U",
-      "date": "2026-12-04T15:37:27.000Z",
-      "excerpt": "",
-      "media": {
-        "type": "youtube",
-        "videoId": "41SugBj3a4U"
       }
     },
     {
