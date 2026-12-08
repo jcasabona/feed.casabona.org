@@ -1,6 +1,29 @@
 {
-  "updated": "2026-12-08T00:06:19.081Z",
+  "updated": "2026-12-08T11:24:34.030Z",
   "items": [
+    {
+      "source": "youtube",
+      "title": "AI Makes Creating Easy. Building Still Takes Time.",
+      "url": "https://www.youtube.com/watch?v=UAcuEV43-Gw",
+      "date": "2026-12-08T07:00:19.000Z",
+      "excerpt": "",
+      "media": {
+        "type": "youtube",
+        "videoId": "UAcuEV43-Gw"
+      }
+    },
+    {
+      "source": "podcast",
+      "title": "AI Makes Creating Easy. Building Still Takes Time.",
+      "url": "https://share.transistor.fm/s/ce036bb8",
+      "date": "2026-12-08T07:00:00.000Z",
+      "excerpt": "Why am I building so much with AI when my business isn't growing? Because AI made creating cheap, and I fell into what I call Project Thrashing: building things, dropping them, and starting the next one. I cover where the…",
+      "media": {
+        "type": "audio",
+        "url": "https://op3.dev/e/dts.podtrac.com/redirect.mp3/media.transistor.fm/ce036bb8/1149d4de.mp3",
+        "mime": "audio/mpeg"
+      }
+    },
     {
       "source": "streamlined",
       "title": "The Pizza Place Had a Great System (and No AI)",
