@@ -1,6 +1,40 @@
 {
-  "updated": "2026-12-08T22:40:45.831Z",
+  "updated": "2026-12-11T20:22:12.492Z",
   "items": [
+    {
+      "source": "youtube",
+      "title": "Does AI Video Editing Break My Craft Rule? [Friday Wrap-Up]",
+      "url": "https://www.youtube.com/watch?v=hPYnacoqlYI",
+      "date": "2026-12-11T18:47:12.000Z",
+      "excerpt": "",
+      "media": {
+        "type": "youtube",
+        "videoId": "hPYnacoqlYI"
+      }
+    },
+    {
+      "source": "podcast",
+      "title": "Does AI Video Editing Break My Craft Rule? [Friday Wrap-Up]",
+      "url": "https://share.transistor.fm/s/82618798",
+      "date": "2026-12-11T18:44:08.000Z",
+      "excerpt": "This week I talk about why my experiment downgrading from Claude Max to Pro lasted less than a day, and whether using ChatCut to edit my videos breaks my rule about not using AI for craft. Then Caleb Dempsey's piece…",
+      "media": {
+        "type": "audio",
+        "url": "https://op3.dev/e/dts.podtrac.com/redirect.mp3/media.transistor.fm/82618798/fbfd92fc.mp3",
+        "mime": "audio/mpeg"
+      }
+    },
+    {
+      "source": "youtube",
+      "title": "Is Claude Max Worth It? | Friday Wrap-Up",
+      "url": "https://www.youtube.com/watch?v=ALUnJ0Uqz7Q",
+      "date": "2026-12-11T15:14:55.000Z",
+      "excerpt": "",
+      "media": {
+        "type": "youtube",
+        "videoId": "ALUnJ0Uqz7Q"
+      }
+    },
     {
       "source": "youtube",
       "title": "AI Makes Creating Easy. Building Still Takes Time.",
