@@ -1,6 +1,17 @@
 {
-  "updated": "2026-12-11T20:22:12.492Z",
+  "updated": "2026-12-12T10:48:03.499Z",
   "items": [
+    {
+      "source": "youtube",
+      "title": "Is Claude Max Worth It? | Friday Wrap-Up",
+      "url": "https://www.youtube.com/watch?v=ALUnJ0Uqz7Q",
+      "date": "2026-12-12T06:42:32.000Z",
+      "excerpt": "",
+      "media": {
+        "type": "youtube",
+        "videoId": "ALUnJ0Uqz7Q"
+      }
+    },
     {
       "source": "youtube",
       "title": "Does AI Video Editing Break My Craft Rule? [Friday Wrap-Up]",
@@ -22,17 +33,6 @@
         "type": "audio",
         "url": "https://op3.dev/e/dts.podtrac.com/redirect.mp3/media.transistor.fm/82618798/fbfd92fc.mp3",
         "mime": "audio/mpeg"
-      }
-    },
-    {
-      "source": "youtube",
-      "title": "Is Claude Max Worth It? | Friday Wrap-Up",
-      "url": "https://www.youtube.com/watch?v=ALUnJ0Uqz7Q",
-      "date": "2026-12-11T15:14:55.000Z",
-      "excerpt": "",
-      "media": {
-        "type": "youtube",
-        "videoId": "ALUnJ0Uqz7Q"
       }
     },
     {
