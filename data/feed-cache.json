@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T10:48:03.499Z",
+  "updated": "2026-12-13T02:26:03.039Z",
   "items": [
     {
       "source": "youtube",
@@ -11,6 +11,14 @@
         "type": "youtube",
         "videoId": "ALUnJ0Uqz7Q"
       }
+    },
+    {
+      "source": "casabona",
+      "title": "Two Months with the iPhone Duo",
+      "url": "https://casabona.org/2026/12/two-months-with-the-iphone-duo/",
+      "date": "2026-12-12T00:00:00.000Z",
+      "excerpt": "\"Really? You're getting the folding iPhone?\" That was the most common reaction I got from people between September 9th, when the iPhone Duo was announced, and October 23rd, when it came. To be fair, I did attend multiple conferences, including…",
+      "media": null
     },
     {
       "source": "youtube",
