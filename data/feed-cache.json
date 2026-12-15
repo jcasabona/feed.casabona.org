@@ -1,6 +1,29 @@
 {
-  "updated": "2026-12-15T02:54:56.399Z",
+  "updated": "2026-12-15T22:17:36.406Z",
   "items": [
+    {
+      "source": "youtube",
+      "title": "Can Claude Duet and Proactive AI Help Solopreneurs?",
+      "url": "https://www.youtube.com/watch?v=V00y7hxDOLw",
+      "date": "2026-12-15T07:00:16.000Z",
+      "excerpt": "",
+      "media": {
+        "type": "youtube",
+        "videoId": "V00y7hxDOLw"
+      }
+    },
+    {
+      "source": "podcast",
+      "title": "Can Claude Duet and Proactive AI Help Solopreneurs?",
+      "url": "https://streamlined.fm/609",
+      "date": "2026-12-15T07:00:00.000Z",
+      "excerpt": "Is proactive AI actually better than the automations you already have? I spent a month with Claude Duet to find out. I cover where it earned its keep (call prep briefs, sponsor packages, a cheat sheet from a five-hour drive)…",
+      "media": {
+        "type": "audio",
+        "url": "https://op3.dev/e/dts.podtrac.com/redirect.mp3/media.transistor.fm/a7d0fc5c/17f05b9d.mp3",
+        "mime": "audio/mpeg"
+      }
+    },
     {
       "source": "youtube",
       "title": "Build vs. Buy: How I Saved $1,791/year in my Solopreneur Business",
