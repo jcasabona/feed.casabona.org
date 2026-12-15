@@ -1,6 +1,25 @@
 {
-  "updated": "2026-12-13T02:26:03.039Z",
+  "updated": "2026-12-15T02:54:56.399Z",
   "items": [
+    {
+      "source": "youtube",
+      "title": "Build vs. Buy: How I Saved $1,791/year in my Solopreneur Business",
+      "url": "https://www.youtube.com/watch?v=ov0QW5WUBZU",
+      "date": "2026-12-14T14:15:11.000Z",
+      "excerpt": "",
+      "media": {
+        "type": "youtube",
+        "videoId": "ov0QW5WUBZU"
+      }
+    },
+    {
+      "source": "casabona",
+      "title": "It Took a Year and a CFPB Complaint to Get My Money Back From StubHub",
+      "url": "https://casabona.org/2026/12/stubhub-refund-saga/",
+      "date": "2026-12-14T00:00:00.000Z",
+      "excerpt": "I just read a story in the WSJ titled StubHub Rewrites the Rules for Customers Who Complain . They have decided they are going to charge people to try to get their money back for services not delivered: Under the…",
+      "media": null
+    },
     {
       "source": "youtube",
       "title": "Is Claude Max Worth It? | Friday Wrap-Up",
