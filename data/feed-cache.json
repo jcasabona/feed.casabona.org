@@ -1,6 +1,17 @@
 {
-  "updated": "2026-12-15T22:17:36.406Z",
+  "updated": "2026-12-16T19:47:19.319Z",
   "items": [
+    {
+      "source": "youtube",
+      "title": "How to Prevent AI Project Thrashing",
+      "url": "https://www.youtube.com/shorts/2U6jN-oJxws",
+      "date": "2026-12-16T15:00:07.000Z",
+      "excerpt": "",
+      "media": {
+        "type": "youtube",
+        "videoId": "2U6jN-oJxws"
+      }
+    },
     {
       "source": "youtube",
       "title": "Can Claude Duet and Proactive AI Help Solopreneurs?",
