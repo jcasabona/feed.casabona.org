@@ -1,6 +1,17 @@
 {
-  "updated": "2026-12-16T19:47:19.319Z",
+  "updated": "2026-12-17T19:26:17.019Z",
   "items": [
+    {
+      "source": "youtube",
+      "title": "What Will It Duo: Testing Todoist on the #iPhoneDuo",
+      "url": "https://www.youtube.com/shorts/nl5r-006BJI",
+      "date": "2026-12-17T17:29:21.000Z",
+      "excerpt": "",
+      "media": {
+        "type": "youtube",
+        "videoId": "nl5r-006BJI"
+      }
+    },
     {
       "source": "youtube",
       "title": "How to Prevent AI Project Thrashing",
@@ -37,7 +48,7 @@
     },
     {
       "source": "youtube",
-      "title": "Build vs. Buy: How I Saved $1,791/year in my Solopreneur Business",
+      "title": "I Used Claude to Saved $1,791/year in my Solopreneur Business",
       "url": "https://www.youtube.com/watch?v=ov0QW5WUBZU",
       "date": "2026-12-14T14:15:11.000Z",
       "excerpt": "",
