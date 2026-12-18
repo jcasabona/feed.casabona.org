@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T15:29:21.478Z",
+  "updated": "2026-12-18T20:10:38.403Z",
   "items": [
     {
       "source": "youtube",
@@ -11,6 +11,14 @@
         "type": "youtube",
         "videoId": "Ni2KKcW7fRY"
       }
+    },
+    {
+      "source": "casabona",
+      "title": "My Favorites of 2026",
+      "url": "https://casabona.org/2026/12/my-favorites-of-2026/",
+      "date": "2026-12-18T00:00:00.000Z",
+      "excerpt": "We are quickly approaching 20 years of me doing this , which is pretty wild 1 . As is (more recent) tradition, let's see where I was 10 years ago. Favorites of 2016, a Review 2016 was a big year…",
+      "media": null
     },
     {
       "source": "youtube",
