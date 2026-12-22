@@ -1,6 +1,29 @@
 {
-  "updated": "2026-12-19T15:13:57.229Z",
+  "updated": "2026-12-22T12:12:57.391Z",
   "items": [
+    {
+      "source": "youtube",
+      "title": "How Solopreneurs Should Use AI in 2027 (What Worked and What Didn't)",
+      "url": "https://www.youtube.com/watch?v=r0GDV9JfB4I",
+      "date": "2026-12-22T07:00:18.000Z",
+      "excerpt": "",
+      "media": {
+        "type": "youtube",
+        "videoId": "r0GDV9JfB4I"
+      }
+    },
+    {
+      "source": "podcast",
+      "title": "How Solopreneurs Should Use AI in 2027 (What Worked and What Didn't)",
+      "url": "https://streamlined.fm/611",
+      "date": "2026-12-22T07:00:00.000Z",
+      "excerpt": "How do you use AI in your business without letting your own skills slip? My answer for 2027 is to use AI for tasks, not craft. I share what worked for me in 2026, like vibe-coded apps, connectors and my…",
+      "media": {
+        "type": "audio",
+        "url": "https://op3.dev/e/dts.podtrac.com/redirect.mp3/media.transistor.fm/04b344bd/5ea3d201.mp3",
+        "mime": "audio/mpeg"
+      }
+    },
     {
       "source": "youtube",
       "title": "What is Project Thrashing (Does AI Hurt More Than Help)?",
@@ -958,7 +981,7 @@
       "title": "Tools Are Not the Solution",
       "url": "https://streamlined.fm/561",
       "date": "2026-10-20T06:00:00.000Z",
-      "excerpt": "Sponsored by Heartbeat , the platform for building a community people will pay for. Run your membership, courses and live events in one place, and get 20% off your first 3 months with code CASABONA. Don’t get another tool until…",
+      "excerpt": "Don’t get another tool until you listen to this. When I built a fence last summer, my brother-in-law brought an auger. It made the job faster, but the auger alone would've left me with holes in my yard and a…",
       "media": {
         "type": "audio",
         "url": "https://op3.dev/e/dts.podtrac.com/redirect.mp3/media.transistor.fm/1aff4cbd/464ecd5e.mp3",
