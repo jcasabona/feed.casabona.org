@@ -1,6 +1,17 @@
 {
-  "updated": "2026-12-22T12:12:57.391Z",
+  "updated": "2026-12-23T18:17:42.533Z",
   "items": [
+    {
+      "source": "youtube",
+      "title": "What Will It Duo: Testing Carrot Weather on the #iphoneduo",
+      "url": "https://www.youtube.com/shorts/sDUNHU_hdZY",
+      "date": "2026-12-23T15:00:39.000Z",
+      "excerpt": "",
+      "media": {
+        "type": "youtube",
+        "videoId": "sDUNHU_hdZY"
+      }
+    },
     {
       "source": "youtube",
       "title": "How Solopreneurs Should Use AI in 2027 (What Worked and What Didn't)",
