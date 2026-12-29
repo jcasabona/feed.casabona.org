@@ -1,6 +1,17 @@
 {
-  "updated": "2026-12-29T10:08:40.962Z",
+  "updated": "2026-12-29T18:21:17.289Z",
   "items": [
+    {
+      "source": "youtube",
+      "title": "What Does It Duo - Apple Store",
+      "url": "https://www.youtube.com/shorts/rsZFteboCuw",
+      "date": "2026-12-29T14:00:15.000Z",
+      "excerpt": "",
+      "media": {
+        "type": "youtube",
+        "videoId": "rsZFteboCuw"
+      }
+    },
     {
       "source": "youtube",
       "title": "My Favorite Apps, Gadgets, and Media of 2026",
