@@ -1,6 +1,29 @@
 {
-  "updated": "2026-12-23T18:17:42.533Z",
+  "updated": "2026-12-29T10:08:40.962Z",
   "items": [
+    {
+      "source": "youtube",
+      "title": "My Favorite Apps, Gadgets, and Media of 2026",
+      "url": "https://www.youtube.com/watch?v=sRyJynmymbw",
+      "date": "2026-12-29T07:00:10.000Z",
+      "excerpt": "",
+      "media": {
+        "type": "youtube",
+        "videoId": "sRyJynmymbw"
+      }
+    },
+    {
+      "source": "podcast",
+      "title": "My Favorite Apps, Gadgets, and Media of 2026",
+      "url": "https://share.transistor.fm/s/0e5e3030",
+      "date": "2026-12-29T07:00:00.000Z",
+      "excerpt": "What was worth my time in 2026, at work and away from it? My favorites of the year include the iPhone Duo, Fineliner, the Scrubs revival, and The River of Doubt. I also get into why I switched to Claude…",
+      "media": {
+        "type": "audio",
+        "url": "https://op3.dev/e/dts.podtrac.com/redirect.mp3/media.transistor.fm/0e5e3030/b4b86b28.mp3",
+        "mime": "audio/mpeg"
+      }
+    },
     {
       "source": "youtube",
       "title": "What Will It Duo: Testing Carrot Weather on the #iphoneduo",
