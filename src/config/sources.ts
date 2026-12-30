@@ -41,7 +41,7 @@ export const sources: Record<SourceId, Source> = {
     id: 'streamlined',
     label: 'Streamlined',
     color: '#F7D677',
-    ink: ['#806000', '#F7D677'], icon: '<path d="M4 7h16M4 12h11M4 17h6"/>',
+    ink: ['#806000', '#F7D677'], icon: '/icons/gear.svg',
     feed: 'https://streamlined.fm/category/articles/feed',
   },
   note: { id: 'note', label: 'Note', color: '#B5462E', ink: ['#B5462E', '#EB8A73'], icon: '<path d="M4.5 5h15v11h-8l-4 3.5V16h-3z"/>' },
