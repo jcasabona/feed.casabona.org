@@ -3,6 +3,7 @@ import type { GetStaticPaths } from 'astro';
 import Base from '../layouts/Base.astro';
 import TimelineItem from '../components/TimelineItem.astro';
 import { getTimeline } from '../lib/timeline';
+import { formatMonth } from '../lib/time';
 import { PAGE_SIZE } from '../config/sources';
 
 export const getStaticPaths = (async ({ paginate }) => {
@@ -10,9 +11,15 @@ export const getStaticPaths = (async ({ paginate }) => {
 }) satisfies GetStaticPaths;
 
 const { page } = Astro.props;
+const months = page.data.map((e) => formatMonth(e.date));
 ---
 <Base title={page.currentPage > 1 ? `Page ${page.currentPage}` : undefined}>
-  {page.data.map((entry) => <TimelineItem entry={entry} />)}
+  {page.data.map((entry, i) => (
+    <>
+      {months[i] !== months[i - 1] && <h2 class="month">{months[i]}</h2>}
+      <TimelineItem entry={entry} />
+    </>
+  ))}
   <nav class="pager" aria-label="Pagination">
     <span>{page.url.next && <a href={page.url.next} rel="next">← Older</a>}</span>
     <span>{page.url.prev && <a href={page.url.prev} rel="prev">Newer →</a>}</span>

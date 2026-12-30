@@ -18,6 +18,11 @@ export function formatStamp(d: Date): string {
   return `${date} · ${time}`;
 }
 
+/** "December 2026" in America/New_York */
+export function formatMonth(d: Date): string {
+  return new Intl.DateTimeFormat('en-US', { timeZone: TIMEZONE, month: 'long', year: 'numeric' }).format(d);
+}
+
 /** Slug from the date-time, e.g. 2026-09-30-0914 */
 export function dateSlug(d: Date): string {
   const p = parts(d);

@@ -10,6 +10,7 @@ const { entry, permalink = false } = Astro.props;
 
 const sourceId = entry.kind === 'external' ? entry.item.source : entry.kind;
 const source = sources[sourceId];
+const [day, time] = formatStamp(entry.date).split(' · ');
 const localHref = entry.kind === 'note' ? `/notes/${entry.slug}/` : entry.kind === 'photo' ? `/photos/${entry.slug}/` : undefined;
 const NoteBody = entry.kind === 'note' ? (await render(entry.entry)).Content : null;
 const Caption = entry.kind === 'photo' && entry.entry.body?.trim() ? (await render(entry.entry)).Content : null;
@@ -18,17 +19,18 @@ const isShort = item?.url.includes('/shorts/');
 // A YouTube link in a note plays inline below the text.
 const noteVideo = entry.kind === 'note' ? findYouTube(entry.entry.body ?? '') : null;
 ---
-<article class="row" id={entry.kind === 'external' ? undefined : entry.slug}>
+<article class="row" id={entry.kind === 'external' ? undefined : entry.slug} style={`--ink-light:${source.ink[0]};--ink-dark:${source.ink[1]}`}>
   <div class="meta">
-    <span class="label" style={`background:${source.color};color:${labelTextColor(source.color)}`}>{source.label}</span>
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style={`background:${source.color};color:${labelTextColor(source.color)}`} set:html={source.icon} />
     <span class="stamp">
       {localHref && !permalink
-        ? <a href={localHref}><time datetime={entry.date.toISOString()}>{formatStamp(entry.date)}</time></a>
-        : <time datetime={entry.date.toISOString()}>{formatStamp(entry.date)}</time>}
+        ? <a href={localHref}><time datetime={entry.date.toISOString()}><span>{day}</span> <span>{time}</span></time></a>
+        : <time datetime={entry.date.toISOString()}><span>{day}</span> <span>{time}</span></time>}
     </span>
   </div>
 
   <div class="content">
+    <div class="label">{source.label}</div>
     {item && (
       <>
         <h2><a href={item.url}>{item.title}</a></h2>
