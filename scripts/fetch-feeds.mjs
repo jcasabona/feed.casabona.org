@@ -47,6 +47,15 @@ export function excerpt(html, words = 40) {
   return parts.slice(0, words).join(' ').replace(/[,.;:!?—–-]+$/, '') + '…';
 }
 
+// The part of a video description about the video: no cheat sheet plug, sponsor blurb, links or chapters.
+function videoIntro(description) {
+  const [intro] = description.split(/^\s*(?:[—–~-]+|links:.*|[*•].*|\d+:\d\d.*)\s*$/im);
+  return intro
+    .split(/\n\s*\n/)
+    .filter((p) => !/https?:\/\/|^\s*join (?:us|me) live/i.test(p))
+    .join('\n');
+}
+
 const iso = (d) => {
   const t = new Date(d);
   return isNaN(t) ? null : t.toISOString();
@@ -68,7 +77,7 @@ function normalizeAtom(feed, source) {
     if (source === 'youtube') {
       const id = text(e['yt:videoId']);
       item.media = { type: 'youtube', videoId: id };
-      item.excerpt = '';
+      item.excerpt = excerpt(videoIntro(text(e['media:group']?.['media:description'])));
     }
     return item;
   });
