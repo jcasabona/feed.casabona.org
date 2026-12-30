@@ -27,4 +27,6 @@ npm run dev
 | Cached feed items | `data/feed-cache.json` |
 | Build/deploy, hourly schedule, keepalive | `.github/workflows/deploy.yml` |
 
+Post from `/post/`. It commits to `main` with a fine-grained GitHub token (this repo only, Contents: Read and write) saved in your browser. Use Pages CMS to edit or delete.
+
 Dates typed in the CMS are treated as America/New_York wall-clock time.

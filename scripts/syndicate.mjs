@@ -26,9 +26,12 @@ const now = `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
 const plain = (md) =>
   md.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
     .replace(/\\#/g, '#')
-    .replace(/[*_`>]|^#{1,6}\s+/gm, '').replace(/\n{3,}/g, '\n\n').trim();
+    // Keep URLs whole: their underscores aren't emphasis.
+    .replace(/(https?:\/\/[^\s>*`]+)|[*_`>]|^#{1,6}\s+|[ \t]+$/gm, '$1').replace(/\n{3,}/g, '\n\n').trim();
 
 const trim = (s, n) => ([...s].length <= n ? s : [...s].slice(0, n - 1).join('').trimEnd() + '…');
+
+const unquote = (s) => (/^".*"$/.test(s) ? JSON.parse(s) : s.replace(/^'|'$/g, ''));
 
 // Same slug the site builds from the date (src/lib/time.ts dateSlug), not the CMS filename.
 function pageSlug(date) {
@@ -54,8 +57,8 @@ function* entries() {
       if (!date || date > now) continue;
       const slug = f.replace(/\.md$/, '');
       const images = [...(m[1].matchAll(/- image:\s*(.+)\n\s+alt:\s*(.+)/g))].map((x) => ({
-        path: x[1].trim().replace(/^['"]|['"]$/g, ''),
-        alt: x[2].trim().replace(/^['"]|['"]$/g, ''),
+        path: unquote(x[1].trim()),
+        alt: unquote(x[2].trim()),
       }));
       const text = plain(m[2]);
       // A YouTube link in a note becomes a Bluesky link card (inline player) instead of bare text.

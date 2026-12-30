@@ -1,0 +1,296 @@
+---
+// Private composer: commits a note or photo post straight to the repo with the GitHub token saved in this browser.
+import '../styles/global.css';
+import { SITE_TITLE } from '../config/sources';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Post" />
+    <link rel="apple-touch-icon" href="/post-icon.png" />
+    <title>{`Post · ${SITE_TITLE}`}</title>
+  </head>
+  <body>
+    <main>
+      <form id="setup" hidden>
+        <h1>Connect GitHub</h1>
+        <p>
+          <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a fine-grained token</a>
+          for only the <code>feed.casabona.org</code> repository, with <strong>Contents: Read and write</strong>. Paste it here. It stays in this browser.
+        </p>
+        <input type="text" name="username" autocomplete="username" value="feed.casabona.org" hidden />
+        <input id="token" type="password" autocomplete="current-password" aria-label="GitHub token" placeholder="github_pat_…" required />
+        <button class="primary">Connect</button>
+      </form>
+
+      <form id="composer" hidden>
+        <textarea id="text" rows="6" aria-label="Post text" placeholder="What's up?"></textarea>
+        <ul id="photos"></ul>
+        <div class="bar">
+          <label class="add">Add photos<input id="files" type="file" accept="image/*" multiple /></label>
+          <button class="primary" id="send">Post</button>
+        </div>
+      </form>
+      <p id="status" role="status"></p>
+    </main>
+
+    <script>
+      const API = 'https://api.github.com/repos/jcasabona/feed.casabona.org';
+      const TOKEN = 'gh-token';
+      const DRAFT = 'draft';
+      const MAX = 2048; // longest side, px
+
+      const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+      const setup = $<HTMLFormElement>('setup');
+      const composer = $<HTMLFormElement>('composer');
+      const tokenInput = $<HTMLInputElement>('token');
+      const text = $<HTMLTextAreaElement>('text');
+      const files = $<HTMLInputElement>('files');
+      const list = $('photos');
+      const send = $<HTMLButtonElement>('send');
+      const status = $('status');
+
+      let photos: { data: string; alt: HTMLInputElement; row: HTMLElement }[] = [];
+      let busy = false;
+
+      class ApiError extends Error {
+        constructor(public code: number, message: string) { super(message); }
+      }
+
+      async function api(path: string, body?: unknown, method = body ? 'POST' : 'GET') {
+        const r = await fetch(API + path, {
+          method,
+          cache: 'no-store',
+          headers: { authorization: `Bearer ${localStorage.getItem(TOKEN)}`, accept: 'application/vnd.github+json' },
+          body: body ? JSON.stringify(body) : undefined,
+        });
+        if (r.ok) return r.json();
+        const { message } = await r.json().catch(() => ({ message: r.statusText }));
+        throw new ApiError(r.status, message);
+      }
+
+      function explain(err: unknown) {
+        if (err instanceof ApiError) {
+          if (err.code === 401) return 'GitHub rejected the token. It may have expired.';
+          if (err.code === 403 || err.code === 404) return "The token can't write to the repo. It needs Contents: Read and write.";
+          return `GitHub error ${err.code}: ${err.message}`;
+        }
+        return err instanceof Error ? err.message : String(err);
+      }
+
+      function show() {
+        const connected = !!localStorage.getItem(TOKEN);
+        setup.hidden = connected;
+        composer.hidden = !connected;
+      }
+
+      setup.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        localStorage.setItem(TOKEN, tokenInput.value.trim());
+        status.textContent = 'Checking…';
+        try {
+          await api('/git/blobs', { content: '', encoding: 'utf-8' }); // proves the token can write
+          status.textContent = '';
+          tokenInput.value = '';
+        } catch (err) {
+          localStorage.removeItem(TOKEN);
+          status.textContent = explain(err);
+        }
+        show();
+      });
+
+      // Shrink in the browser. Redrawing also drops EXIF, including location.
+      async function shrink(file: File) {
+        const url = URL.createObjectURL(file);
+        try {
+          const img = new Image();
+          img.src = url;
+          await img.decode();
+          const scale = Math.min(1, MAX / Math.max(img.naturalWidth, img.naturalHeight));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.naturalWidth * scale);
+          canvas.height = Math.round(img.naturalHeight * scale);
+          const ctx = canvas.getContext('2d')!;
+          ctx.fillStyle = '#fff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          return canvas.toDataURL('image/jpeg', 0.85);
+        } catch {
+          throw new Error(`This browser can't read ${file.name}.`);
+        } finally {
+          URL.revokeObjectURL(url);
+        }
+      }
+
+      async function add(chosen: File[]) {
+        if (busy || !chosen.length) return;
+        lock(true);
+        status.textContent = 'Preparing photos…';
+        const failed: string[] = [];
+        for (const file of chosen) {
+          try {
+            const data = await shrink(file);
+            const row = document.createElement('li');
+            const img = document.createElement('img');
+            img.src = data;
+            img.alt = '';
+            const alt = document.createElement('input');
+            alt.placeholder = 'Alt text';
+            alt.setAttribute('aria-label', `Alt text for ${file.name}`);
+            alt.required = true;
+            const remove = document.createElement('button');
+            remove.type = 'button';
+            remove.textContent = '×';
+            remove.setAttribute('aria-label', `Remove ${file.name}`);
+            remove.onclick = () => {
+              if (busy) return;
+              photos = photos.filter((p) => p.row !== row);
+              row.remove();
+            };
+            row.append(img, alt, remove);
+            list.append(row);
+            photos.push({ data, alt, row });
+          } catch (err) {
+            failed.push(explain(err));
+          }
+        }
+        status.textContent = failed.join(' ');
+        lock(false);
+      }
+
+      files.addEventListener('change', async () => {
+        await add([...files.files!]);
+        files.value = '';
+      });
+      addEventListener('dragover', (e) => e.preventDefault());
+      addEventListener('drop', (e) => {
+        e.preventDefault();
+        if (!composer.hidden) add([...e.dataTransfer!.files]);
+      });
+
+      // Dates are New York wall-clock time, like the CMS writes. Returns YYYY-MM-DDTHH:MM.
+      const wallClock = (d: Date) => {
+        const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/New_York', hourCycle: 'h23',
+          year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
+        }).formatToParts(d).map((x) => [x.type, x.value]));
+        return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
+      };
+
+      async function publish() {
+        const date = wallClock(new Date());
+        const slug = date.replace('T', '-').replace(':', '');
+        const kind = photos.length ? 'photos' : 'notes';
+
+        const tree: object[] = [];
+        let front = `date: ${date}\n`;
+        if (photos.length) front += 'images:\n';
+        for (const [i, p] of photos.entries()) {
+          status.textContent = `Uploading photo ${i + 1} of ${photos.length}…`;
+          const { sha } = await api('/git/blobs', { content: p.data.split(',')[1], encoding: 'base64' });
+          const name = `${slug}-${i + 1}.jpg`;
+          tree.push({ path: `public/media/${name}`, mode: '100644', type: 'blob', sha });
+          front += `  - image: /media/${name}\n    alt: ${JSON.stringify(p.alt.value.trim())}\n`;
+        }
+        // Keep single line breaks as line breaks in Markdown.
+        const body = text.value.trim().replace(/([^\n])\n(?=[^\n])/g, '$1  \n');
+        tree.push({ path: `src/content/${kind}/${slug}.md`, mode: '100644', type: 'blob', content: `---\n${front}---\n${body}\n` });
+
+        status.textContent = 'Posting…';
+        // Retry if a workflow commit lands on main between reading and moving the branch.
+        for (let attempt = 1; ; attempt++) {
+          const parent = (await api('/git/ref/heads/main')).object.sha;
+          for (const k of ['notes', 'photos']) {
+            const taken = await api(`/contents/src/content/${k}/${slug}.md?ref=${parent}`).then(() => true, (err) => {
+              if (err instanceof ApiError && err.code === 404) return false;
+              throw err;
+            });
+            if (taken) throw new Error('You already posted this minute. Try again in a minute.');
+          }
+          const base = (await api(`/git/commits/${parent}`)).tree.sha;
+          const next = await api('/git/trees', { base_tree: base, tree });
+          const commit = await api('/git/commits', { message: `post: ${kind}/${slug}`, tree: next.sha, parents: [parent] });
+          try {
+            await api('/git/refs/heads/main', { sha: commit.sha }, 'PATCH');
+            return `/${kind}/${slug}/`;
+          } catch (err) {
+            if (!(err instanceof ApiError && err.code === 422) || attempt === 3) throw err;
+          }
+        }
+      }
+
+      function lock(on: boolean) {
+        busy = on;
+        send.disabled = files.disabled = on;
+      }
+
+      composer.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (busy) return;
+        if (!text.value.trim() && !photos.length) {
+          status.textContent = 'Write something or add a photo.';
+          return;
+        }
+        lock(true);
+        text.readOnly = true;
+        photos.forEach((p) => (p.alt.readOnly = true));
+        try {
+          const href = await publish();
+          text.value = '';
+          localStorage.removeItem(DRAFT);
+          photos = [];
+          list.replaceChildren();
+          const link = document.createElement('a');
+          link.href = href;
+          link.textContent = 'Link';
+          status.replaceChildren('Posted. It goes live when the site finishes rebuilding. ', link);
+        } catch (err) {
+          status.textContent = err instanceof TypeError
+            ? 'Lost the connection. Check whether it posted before trying again.'
+            : explain(err);
+          if (err instanceof ApiError && err.code === 401) {
+            localStorage.removeItem(TOKEN);
+            show();
+          }
+        } finally {
+          lock(false);
+          text.readOnly = false;
+          photos.forEach((p) => (p.alt.readOnly = false));
+        }
+      });
+
+      // iOS can drop a backgrounded page, so keep the text.
+      text.value = localStorage.getItem(DRAFT) ?? '';
+      text.addEventListener('input', () => localStorage.setItem(DRAFT, text.value));
+
+      show();
+    </script>
+
+    <style is:global>
+      main { max-width: 36rem; padding-top: max(1.5rem, env(safe-area-inset-top)); }
+      form[hidden] { display: none; }
+      form { display: grid; gap: 1rem; }
+      h1 { margin: 0; font-size: 1.4rem; }
+      form p { margin: 0; }
+      textarea, input:not([type='file']) { width: 100%; padding: 0.75rem; font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--btn-border); border-radius: 8px; }
+      textarea { font-size: 1.15rem; resize: vertical; }
+      input[hidden] { display: none; }
+      .bar { display: flex; justify-content: space-between; }
+      .add, .primary { padding: 0.6rem 1.2rem; font: inherit; font-weight: 600; border: 1px solid var(--btn-border); border-radius: 999px; cursor: pointer; background: var(--btn-bg); color: var(--fg); }
+      .add { position: relative; }
+      .add input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+      .add:focus-within { outline: 2px solid var(--link); }
+      .primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+      .primary:disabled { opacity: 0.5; }
+      #photos { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+      #photos:empty { display: none; }
+      #photos li { display: grid; grid-template-columns: 4.5rem 1fr auto; gap: 0.75rem; align-items: center; }
+      #photos img { width: 4.5rem; height: 4.5rem; object-fit: cover; border-radius: 6px; }
+      #photos button { font-size: 1.5rem; line-height: 1; padding: 0.5rem; background: none; border: 0; color: var(--muted); cursor: pointer; }
+    </style>
+  </body>
+</html>
