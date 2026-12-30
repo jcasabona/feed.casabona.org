@@ -6,7 +6,7 @@ export interface Source {
   color: string;
   /** Text color on light and dark backgrounds. */
   ink: [light: string, dark: string];
-  /** SVG shapes on a 24×24 grid. */
+  /** SVG shapes on a 24×24 grid, or the path of an image in public/. */
   icon: string;
   /** External feed URL. Native sources (notes, photos) have none. */
   feed?: string;
@@ -26,15 +26,15 @@ export const sources: Record<SourceId, Source> = {
   podcast: {
     id: 'podcast',
     label: 'Podcast',
-    color: '#687C87',
-    ink: ['#566974', '#A9BCC6'], icon: '<rect x="9" y="3.5" width="6" height="10.5" rx="3"/><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5v3"/>',
+    color: '#082C45',
+    ink: ['#566974', '#A9BCC6'], icon: '/icons/hourglass.png',
     feed: 'https://streamlined.fm/feed/podcast',
   },
   casabona: {
     id: 'casabona',
     label: 'casabona.org',
     color: '#082C45',
-    ink: ['#082C45', '#9CC7E6'], icon: '<path d="M7 3.5h7l4 4v13H7zM10 11h5M10 14.5h5"/>',
+    ink: ['#082C45', '#9CC7E6'], icon: '/icons/monogram.svg',
     feed: 'https://casabona.org/feed.xml',
   },
   streamlined: {
