@@ -31,6 +31,10 @@ a { color: var(--link); }
 main, .site-header, .site-footer { max-width: 46rem; margin: 0 auto; padding: 0 var(--gutter); }
 .site-header { padding-top: 2rem; padding-bottom: 1.5rem; border-bottom: 3px solid var(--fg); }
 .site-title { font-weight: 700; font-size: 1.6rem; letter-spacing: -0.02em; color: var(--fg); text-decoration: none; }
+/* Same links and look as the casabona.org nav. */
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 0.75rem; }
+.site-header nav a { color: var(--muted); text-decoration: none; font-variant-caps: all-small-caps; letter-spacing: 0.08em; font-size: 1.05em; }
+.site-header nav a:hover { color: var(--fg); }
 .site-footer { padding-top: 2rem; padding-bottom: 3rem; color: var(--muted); font-size: 0.85rem; }
 
 /* Timeline rows */

@@ -20,6 +20,13 @@ const pageTitle = title ? `${title} · ${SITE_TITLE}` : SITE_TITLE;
   <body>
     <header class="site-header">
       <a href="/" class="site-title">{SITE_TITLE}</a>
+      <nav aria-label="Main">
+        <a href="https://casabona.org/essays/">Essays</a>
+        <a href="https://casabona.org/about/">About</a>
+        <a href="https://casabona.org/now/">Now</a>
+        <a href="https://casabona.org/uses/">Uses</a>
+        <a href="https://streamlined.fm/work-with-me">Work with Me</a>
+      </nav>
     </header>
     <main><slot /></main>
     <dialog id="lightbox" aria-label="Photo viewer">
